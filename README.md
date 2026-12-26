@@ -6,7 +6,7 @@
 
 **Tech Stack:** Python · FastAPI · Pydantic · Anthropic Claude API · React 18 · Vite · Tailwind CSS · Recharts · Streamlit · Plotly · ReportLab · pytest
 
-**Live demo:** _Streamlit app link: to be added_
+**Live demo:** [KaushalPath on Streamlit](https://akshaykumarj952-commits-kaushalpath-streamlit-app-dovrxx.streamlit.app/)
 
 ![KaushalPath results dashboard](docs/6-results.png)
 
