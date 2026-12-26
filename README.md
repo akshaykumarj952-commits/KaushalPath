@@ -4,7 +4,7 @@
 
 **Find your skill gaps. Build your path.** KaushalPath compares what a student knows with what a target tech role needs. Claude rates each required skill from the evidence in the student's input, and the app turns those ratings into scores, charts and an ordered plan.
 
-**Tech Stack:** Python · FastAPI · Pydantic · Anthropic Claude API · React 18 · Vite · Tailwind CSS · Recharts
+**Tech Stack:** Python · FastAPI · Pydantic · Anthropic Claude API · React 18 · Vite · Tailwind CSS · Recharts · Streamlit · Plotly · ReportLab · pytest
 
 **Live demo:** _Streamlit app link: to be added_
 
@@ -164,6 +164,29 @@ $$\text{Skill match} = \frac{100}{n} \sum_{i=1}^{n} \min\left(\frac{c_i}{r_i}, 1
 
 ## Quick Start (Local)
 
+There are two ways to run KaushalPath. The **Streamlit app** (`streamlit_app.py`) is one Python program and is the version to deploy on Streamlit. The **React app** has its own FastAPI backend. Both use the same roles, prompt and scoring. The screenshots show the React app.
+
+### Option A: Streamlit app
+
+```powershell
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+$env:ANTHROPIC_API_KEY = "your-key-here"
+.venv\Scripts\streamlit run streamlit_app.py
+```
+
+Without a key, select **Show sample result** to see the dashboard with sample data.
+
+**Deploy on Streamlit Community Cloud:** open [share.streamlit.io](https://share.streamlit.io), create an app from this repository with `streamlit_app.py` as the main file, and add this under the app's Secrets:
+
+```toml
+ANTHROPIC_API_KEY = "your-key-here"
+```
+
+Every analysis on a public app is billed to that key. The app allows 3 analyses per visit, but reloading the page starts a new visit, so also set a spend limit in the Claude Console.
+
+### Option B: React app with FastAPI
+
 You need Python 3.11 or newer, Node.js 20 or newer, and a [Claude API key](https://platform.claude.com/). Commands are for Windows PowerShell; on macOS or Linux use `.venv/bin/` in place of `.venv\Scripts\`.
 
 **Backend** (terminal 1, from the project folder):
@@ -228,6 +251,10 @@ Each role lists its required skills and levels in [backend/skill_data.py](backen
 ## Project Structure
 
 ```text
+streamlit_app.py          Streamlit version of the app
+requirements.txt          Packages for the Streamlit app
+.streamlit/config.toml    Streamlit theme
+tests/                    Streamlit app tests
 backend/
   main.py                 FastAPI routes and input checks
   claude_service.py       Prompt, JSON schema, Claude call, scoring
@@ -245,7 +272,12 @@ docs/                     Demo screenshots
 
 ## CI/CD & Testing
 
-There is no CI pipeline or automated test suite in this repository yet.
+The Streamlit app has tests that need no API key or network. There is no CI pipeline yet, and the React app has no automated tests.
+
+```powershell
+.venv\Scripts\pip install pytest
+.venv\Scripts\python -m pytest
+```
 
 Manual checks done during development:
 

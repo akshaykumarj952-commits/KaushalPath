@@ -1,0 +1,6 @@
+# Packages for the Streamlit app (streamlit_app.py).
+streamlit>=1.40
+plotly>=5.20
+reportlab>=4.0
+anthropic>=1.0
+pydantic>=2.9
