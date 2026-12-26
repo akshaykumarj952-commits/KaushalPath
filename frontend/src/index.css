@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 250 250 251;
+  --card: 255 255 255;
+  --line: 228 228 231;
+  --fg: 24 24 27;
+  --muted: 100 100 110;
+  --accent: 109 40 217;
+  --ok: 6 95 70;
+  --warn: 146 64 14;
+  --bad: 153 27 27;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: 10 10 13;
+  --card: 18 18 23;
+  --line: 39 39 48;
+  --fg: 244 244 245;
+  --muted: 150 150 163;
+  --accent: 196 181 253;
+  --ok: 110 231 183;
+  --warn: 252 211 77;
+  --bad: 252 165 165;
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-bg text-fg antialiased;
+}
+
+@layer base {
+  button:focus-visible, a:focus-visible, select:focus-visible { @apply outline outline-2 outline-offset-2 outline-violet-500; }
+}
+
+@layer components {
+  .card { @apply rounded-xl border border-line bg-card p-5; }
+  .btn { @apply inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-40; }
+  .btn-primary { @apply btn bg-violet-700 text-white hover:bg-violet-600; }
+  .btn-ghost { @apply btn border border-line hover:border-violet-500; }
+  .field { @apply w-full rounded-lg border border-line bg-bg px-3 py-2 text-sm outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/50; }
+}
+
+.fade-in { animation: fade-in 0.35s ease both; }
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade-in { animation: none; }
+}
+
+@media print {
+  :root, .dark {
+    --bg: 255 255 255;
+    --card: 255 255 255;
+    --line: 212 212 216;
+    --fg: 24 24 27;
+    --muted: 82 82 91;
+    --accent: 109 40 217;
+    --ok: 6 95 70;
+    --warn: 146 64 14;
+    --bad: 153 27 27;
+    color-scheme: light;
+  }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .no-print { display: none !important; }
+  .card { break-inside: avoid; }
+  .fade-in { animation: none; }
+  .radar-box .recharts-responsive-container,
+  .radar-box .recharts-wrapper { width: 100% !important; margin: 0 auto; }
+  .radar-box .recharts-wrapper > .recharts-surface { width: 100%; height: 100%; }
+}
